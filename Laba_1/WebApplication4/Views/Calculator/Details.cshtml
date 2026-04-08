@@ -1,0 +1,18 @@
+@{
+    ViewBag.Title = "Сведения об операции";
+}
+
+<h2>Сведения об операции</h2>
+
+<div class="details-box">
+    <p><strong>Исходная строка:</strong> @ViewBag.RawOperationInfo</p>
+    <p><strong>Обработанная строка:</strong> @ViewBag.ProcessedOperationInfo</p>
+</div>
+
+<p>
+    @Html.ActionLink("Вернуться к калькулятору", "Index", "Calculator", null, new { @class = "link-button" })
+</p>
+
+@section InfoSection {
+    <p><strong>Объяснение:</strong> данные передаются через Session, а знак равенства заменяется словом с помощью IndexOfAny() и Substring().</p>
+}

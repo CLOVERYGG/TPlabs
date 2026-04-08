@@ -1,0 +1,82 @@
+@model WebApplication4.Models.CalculatorModel
+
+@{
+    ViewBag.Title = "Калькулятор";
+}
+
+<h2>Калькулятор</h2>
+
+@section InfoSection {
+    <p><strong>Подсказка:</strong> проект содержит все 4 части лабораторной работы.</p>
+}
+
+@using (Html.BeginForm())
+{
+    <div class="editor-row">
+        @Html.LabelFor(m => m.Operand1)
+        @Html.TextBoxFor(m => m.Operand1, new { @class = "textBoxStyle" })
+        @Html.ValidationMessageFor(m => m.Operand1)
+    </div>
+
+    <br />
+
+    <div class="editor-row">
+        @Html.LabelFor(m => m.Operand2)
+        @Html.TextBoxFor(m => m.Operand2, new { @class = "textBoxStyle" })
+        @Html.ValidationMessageFor(m => m.Operand2)
+    </div>
+
+    <br />
+
+    <div>
+        <label>Операция:</label><br />
+        @Html.RadioButtonFor(m => m.Operation, "+") <span>+</span><br />
+        @Html.RadioButtonFor(m => m.Operation, "-") <span>-</span><br />
+        @Html.RadioButtonFor(m => m.Operation, "*") <span>*</span><br />
+        @Html.RadioButtonFor(m => m.Operation, "/") <span>/</span>
+    </div>
+
+    <br />
+
+    <div>
+        <input type="submit" name="actionType" value="Вычислить" />
+        <input type="submit" name="actionType" value="Очистить" />
+    </div>
+
+    <br />
+
+    <div class="editor-row">
+        @Html.LabelFor(m => m.Result)
+        <input type="text" value="@Model.Result" readonly="readonly" class="textBoxStyle" />
+    </div>
+
+    <br />
+    <div>
+        @Html.ActionLink("Открыть второе представление", "Details", "Calculator", null, new { @class = "link-button" })
+    </div>
+
+    if (ViewBag.Message != null)
+    {
+        <br />
+        <div class="info-message">@ViewBag.Message</div>
+    }
+
+    if (ViewBag.Error != null)
+    {
+        <br />
+        <div class="error-message">@ViewBag.Error</div>
+    }
+
+    if (Model.Operation != null && ViewBag.Error == null)
+    {
+        <br />
+        if (Model.Result == ViewBag.CheckValue)
+        {
+            <div class="success-message">Результат равен контрольному значению (@ViewBag.CheckValue).</div>
+        }
+        else
+        {
+            <div class="info-message">Результат не равен контрольному значению (@ViewBag.CheckValue).</div>
+        }
+    }
+}

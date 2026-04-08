@@ -1,0 +1,24 @@
+@model WebApplicationLab2.Models.StudentModel
+
+@{
+    ViewBag.Title = "Просмотр данных";
+}
+
+<h2>Просмотр данных студента</h2>
+
+<div class="menu-links">
+    <a asp-action="Create">Добавить</a>
+    <a asp-action="Edit">Редактировать</a>
+    <a asp-action="Previous">Предыдущий</a>
+    <a asp-action="Next">Следующий</a>
+    <a asp-action="List" asp-route-useExternal="false">Все данные (внутренний helper)</a>
+    <a asp-action="List" asp-route-useExternal="true">Все данные (внешний helper)</a>
+</div>
+
+@if (Model != null)
+{
+    <div class="student-card">
+        @Html.LabelForModel()
+        @Html.DisplayForModel()
+    </div>
+}

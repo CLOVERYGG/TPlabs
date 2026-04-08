@@ -1,0 +1,52 @@
+@model List<WebApplicationLab2.Models.StudentModel>
+
+@functions {
+    public IHtmlContent RenderStudentsInternal(List<WebApplicationLab2.Models.StudentModel> students, string title)
+    {
+        var container = new HtmlContentBuilder();
+        container.AppendHtml($"<h3>{title}</h3>");
+        container.AppendHtml("<div class='students-list'>");
+
+        int i = 0;
+        while (i < students.Count)
+        {
+            var student = students[i];
+            container.AppendHtml($@"
+<div class='student-card'>
+    <p><strong>Идентификатор:</strong> {student.Id}</p>
+    <p><strong>ФИО студента:</strong> {student.FullName}</p>
+    <p><strong>Электронная почта:</strong> {student.Email}</p>
+    <p><strong>Номер группы:</strong> {student.GroupNumber}</p>
+    <p><strong>Год зачисления:</strong> {student.EnrollmentYear}</p>
+    <p><strong>Средний балл:</strong> {student.AverageScore}</p>
+    <p><strong>Допуск к экзамену:</strong> {(student.HasExamAccess ? "Да" : "Нет")}</p>
+</div>");
+            i++;
+        }
+
+        container.AppendHtml("</div>");
+        return container;
+    }
+}
+
+@{
+    ViewBag.Title = "Все данные";
+    bool useExternal = TempData["UseExternalHelper"] != null && (bool)TempData["UseExternalHelper"]!;
+}
+
+<h2>Просмотр всех студентов</h2>
+
+<div class="menu-links">
+    <a asp-action="Index">К текущему объекту</a>
+    <a asp-action="List" asp-route-useExternal="false">Внутренний helper</a>
+    <a asp-action="List" asp-route-useExternal="true">Внешний helper</a>
+</div>
+
+@if (useExternal)
+{
+    @Html.RenderStudentsExternal(Model, "Вывод через внешний helper")
+}
+else
+{
+    @RenderStudentsInternal(Model, "Вывод через внутренний helper")
+}

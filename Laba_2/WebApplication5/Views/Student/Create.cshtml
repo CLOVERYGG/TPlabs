@@ -1,0 +1,42 @@
+@model WebApplicationLab2.Models.StudentModel
+
+@{
+    ViewBag.Title = "Добавление данных";
+}
+
+<h2>Добавление студента</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-row">
+        @Html.LabelFor(m => m.FullName)
+        @Html.EditorFor(m => m.FullName)
+    </div>
+
+    <div class="form-row">
+        @Html.LabelFor(m => m.Email)
+        @Html.EditorFor(m => m.Email)
+    </div>
+
+    <div class="form-row">
+        @Html.LabelFor(m => m.GroupNumber)
+        @Html.EditorFor(m => m.GroupNumber)
+    </div>
+
+    <div class="form-row">
+        @Html.LabelFor(m => m.EnrollmentYear)
+        @Html.EditorFor(m => m.EnrollmentYear)
+    </div>
+
+    <div class="form-row">
+        @Html.LabelFor(m => m.AverageScore)
+        @Html.EditorFor(m => m.AverageScore)
+    </div>
+
+    <div class="form-row">
+        @Html.LabelFor(m => m.HasExamAccess)
+        @Html.EditorFor(m => m.HasExamAccess)
+    </div>
+
+    <button type="submit">Сохранить</button>
+    <a asp-action="Index" class="button-link">Назад</a>
+</form>
